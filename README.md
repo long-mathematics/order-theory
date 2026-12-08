@@ -1,46 +1,54 @@
 # Research notes on the original problems in *Order*
 
-**8 December 2026 · AI-assisted drafts for independent review**
+**Second pass · 8 December 2026 · AI-assisted drafts for independent review**
 
 The editorial board of *Order* chose eight questions for the journal’s
-[first issue](https://doi.org/10.1007/BF00396277). Here are six investigations,
-numbered by their position on [page 103](https://page-one.springer.com/pdf/preview/10.1007/BF00396277).
-The strongest claims to check first are the product theorem and the Dedekind
-congruences. The unrestricted product, reconstruction and removable-pair
-conjectures remain unresolved here.
+[first issue](https://doi.org/10.1007/BF00396277). We use the order on
+[page 103](https://page-one.springer.com/pdf/preview/10.1007/BF00396277).
+The later [Dedekind installment](https://doi.org/10.1007/BF00367429)
+lists the same eight and identifies the solution to question 5.
+Question 3 is outside this project.
 
-| # | Question | Result and limit |
+The most direct proposed theorem below is the dimension-four case of
+question 7. The strongest numerical update is the sixfold refinement
+of the modulus for the tenth Dedekind number. Each linked note gives
+the hypotheses, proof or computation, and limits of the result.
+
+| # | Question | Second pass |
 |---|---|---|
-| 1 | [Does the fixed point property pass to products?](products/) | A proposed proof when one factor satisfies a compactness condition on order inequalities answers [Schröder’s Question 8.10](https://doi.org/10.1007/s40065-012-0049-7) in the negative. Two countable powers of finite posets, each already having the property, cannot lose it in their product. There are also separate finite-height results. |
-| 2 | [Can one reconstruct a poset from its one-point deletions?](reconstruction/) | A criterion using the degrees of neighbors handles 72,012 of the 72,014 two-level cases with six points per side and minimum degree at least two. Full deck comparison resolves the other two. A 44-point example shows the limit of the linear criterion. |
-| 4 | [Which finite posets have the fixed point property?](fixed-points/) | A formula determines all possible invariant blocks of fixed-point-free maps on a lexicographic sum. It gives an algorithm for bounded arity based on earlier structural work. General recognition remains co-NP-complete. |
-| 6 | [Which undirected graphs are cover graphs?](cover-graphs/) | A cycle-based recognition algorithm leaves one integer variable per independent cycle dimension remaining after imposing four-cycle equations. This yields polynomial time when this dimension is fixed. General recognition is NP-complete. |
-| 7 | [Must some pair cost at most one dimension when removed?](removable-pairs/) | Any counterexample with no four-element chain must have at least six points that are neither minimal nor maximal. The note describes the structure required at equality. |
-| 8 | [How many antichains does the Boolean lattice have?](dedekind/) | We obtain $D(10)\equiv736\pmod{2520}$ using a November 2026 preprint for two prime residues. Separate symmetry counts give even $D(13)$ and odd $D(17)$. The exact tenth number remains unknown here. |
+| 1 | [Does the fixed point property pass to products?](products/) | A [sufficient condition](products/chain-separators.md) allows finite height on each comparability ball in one factor and a tree decomposition with bounded-diameter bags and chain intersections in the other. Any counterexample [restricts to one](products/normal-form.md) where every point moves to an incomparable point. The unrestricted case remains. |
+| 2 | [Can one reconstruct a poset from its one-point deletions?](reconstruction/) | [Yes for a class with repeated points](reconstruction/twins.md) at arbitrary height and width. Collapsing points with identical strict lower and upper sets must remove at least three points, and all automorphism orbits in the quotient must have size at most two. The note gives further cases with two excess points. |
+| 4 | [Which finite posets have the fixed point property?](fixed-points/) | A [39-state test](fixed-points/sections.md) classifies the minimal automorphic obstructions among width-three nice sections of horizon two at every height. Their proportion decays exponentially in the height. General recognition remains co-NP-complete. |
+| 6 | [Which graphs are cover graphs?](cover-graphs/) | A [cycle criterion](cover-graphs/winding.md) reduces to a single winding test when the cycle space modulo squares has rank one. An infinite family in that class has an exact threshold. The criterion also extends to infinite graphs. General finite recognition remains NP-complete. |
+| 7 | [Must some pair cost at most one dimension when removed?](removable-pairs/) | [Yes through dimension four](removable-pairs/second-pass.md). In any counterexample at least seven points must be neither minimal nor maximal, and four of these must be pairwise incomparable. The six-point boundary uses a finite verification. |
+| 8 | [How many antichains does the Boolean lattice have?](dedekind/) | [Computed congruences](dedekind/lifts.md) combined with a [November 2026 preprint](https://arxiv.org/abs/2611.13887v1) give $D(10)\equiv10816\pmod{15120}$, $D(11)\equiv537\pmod{2520}$ and $D(12)\equiv72\pmod{180}$. Exact values remain out of reach here. |
 
-Question 3 is outside this project. [Kung answered question 5 affirmatively in 1985](https://doi.org/10.1007/BF00334848).
-The [literature log](literature/) records the arXiv and Hexagon searches.
-The individual notes distinguish prior results, proposed proofs and finite
-tests. We have not established priority or obtained independent peer review.
+[Kung answered question 5 affirmatively in 1985](https://doi.org/10.1007/BF00334848).
+The [literature log](literature/) records arXiv and Hexagon searches.
+We have not established priority or obtained independent peer review.
+The [first pass](https://github.com/long-mathematics/order-theory/tree/3e278e6)
+includes a separate product theorem for compact ordered spaces, a two-level
+reconstruction calculation and a parameterized cover graph algorithm.
 
 ## Reproduce the computations
 
-Use a Python environment with NetworkX 3.7 for the graph atlas check.
-The other checks use the standard library. No network access is required
-once the dependency is installed.
+Use Python 3.10 or newer, NetworkX 3.7 and GNU C++ with 128-bit integer
+support. The scripts use local data and require no network once dependencies
+are installed. Keep assertions enabled and allow several GiB of memory.
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 -B verify.py
+python3 -B dedekind/lifts.py --audit
 ```
 
-The driver runs up to four checks concurrently. It includes the two
-Dedekind counting recursions, the independent subgroup check, the
-two-level enumeration and its Burnside count, and the graph atlas.
-For a smaller run use the commands in a single note. Keep Python
-assertions enabled. The optional GAP program regenerates the included
-subgroup data.
+The first driver runs up to four checks concurrently. It covers the first
+Dedekind counts, unsigned subgroup data, reconstruction, the two fixed-point
+tests, removable pairs and cover graphs. The separate command checks the
+larger prime-power calculations, including the signed subgroups. It compiles
+its C++ helper in a temporary directory. The GAP files are only needed to
+regenerate the supplied subgroup lists.
 
-The finite tests check specific arguments and calculations. In particular,
-testing product maps of small posets cannot certify the infinite compactness
+Finite tests check specific arguments and calculations. For instance,
+testing small product maps cannot certify the infinite compactness
 argument. The notes give the mathematical reasoning separately.

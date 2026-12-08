@@ -18,3 +18,31 @@ The following searches used the public Atom API, sorted by submission date with 
 We also queried the [public Hexagon catalogue](https://hexagonmath.org/) directly. The [poset query](https://hexagonmath.org/api/v1/works?q=poset&limit=100) returned 20 records. One [December paper on ellipse orders](https://hexagonmath.org/abs/2612.00626) concerns representability in dimension four. It does not answer the pair-deletion question. Searches for [removable pair](https://hexagonmath.org/api/v1/works?q=removable%20pair&limit=100), [poset reconstruction](https://hexagonmath.org/api/v1/works?q=poset%20reconstruction&limit=100), [fixed point property](https://hexagonmath.org/api/v1/works?q=fixed%20point%20property&limit=100) and [Dedekind number](https://hexagonmath.org/api/v1/works?q=Dedekind%20number&limit=100) returned zero entries each.
 
 The broader [Dedekind](https://hexagonmath.org/api/v1/works?q=Dedekind&limit=100) query returned 22 records, largely in number theory. The [cover graph](https://hexagonmath.org/api/v1/works?q=cover%20graph&limit=100) query returned three records, including two on prime divisibility. Other terms checked included Boolean lattice, monotone Boolean, isotone, Hasse diagram and poset dimension. We found no direct resolution of the outstanding general questions among the records screened. Exact phrases can miss papers using other terminology or work outside these catalogues.
+
+## Second pass on 8 December
+
+The direct arXiv searches for fixed points, reconstruction and removable
+pairs, and Dedekind numbers again gave 11, 24 and 17 records, respectively.
+The cover-graph API repeat was rate-limited (HTTP 429). We retained the
+earlier set of 92 and supplemented it with targeted web searches for
+Hasse orientations, dependent arcs and cycle criteria. The earlier count
+is not a fresh API result. For the section automaton we checked
+[Frank a Campo, version 4, §§4–5](https://arxiv.org/abs/2510.05640v4),
+in particular the encoding of horizon-two sections. For the new
+congruences we checked the three starting residues against the
+[November preprint](https://arxiv.org/abs/2611.13887v1). Its results
+modulo 5 and, where applicable, 7 enter the combined moduli.
+
+The repeat Hexagon searches included poset, partially ordered sets,
+order reconstruction, removable pair, fixed point property, cover graph,
+monotone Boolean, antichains, Sperner families and Dedekind. Additional
+searches for [minimal automorphic](https://hexagonmath.org/api/v1/works?q=minimal%20automorphic&limit=100),
+[crown stack](https://hexagonmath.org/api/v1/works?q=crown%20stack&limit=100),
+[nice sections](https://hexagonmath.org/api/v1/works?q=nice%20sections&limit=100)
+and [Dedekind numbers](https://hexagonmath.org/api/v1/works?q=Dedekind%20numbers&limit=100)
+returned no entries. The [Hasse diagram](https://hexagonmath.org/api/v1/works?q=Hasse%20diagram&limit=100)
+search returned one record on Kazhdan–Lusztig polynomials.
+We found no general solution in this follow-up. This statement is
+limited to the searches described above. See also the source notes in
+[reconstruction](../reconstruction/twins.md) and
+[removable pairs](../removable-pairs/second-pass.md).

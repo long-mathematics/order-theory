@@ -27,6 +27,24 @@ For the topological implication, the space of all assignments is a
 compact product by Tychonoff's theorem. Each inequality cuts out a closed
 subset, so the finite intersection property applies.
 
+**A local test for (C).** More generally it suffices to have a Hausdorff
+topology with closed order in which every closed ball of finite radius
+in the comparability graph is compact. Indeed, form a graph whose
+vertices are variables and named constants and whose edges are the
+required inequalities, ignoring their directions. Components with no
+constants admit a constant assignment. In each other component choose a
+root constant. Restrict each variable to the compact ball about that
+constant of radius its graph distance from the root in the constraint
+graph. These restrictions preserve finite satisfiability. For a finite
+list of inequalities, also impose the inequalities on one shortest path
+to the root from each variable appearing in the list. A solution of that
+finite enlargement puts the required variables in their prescribed
+balls, since comparable points are at distance at most one. Remaining
+variables may take the root value. Compactness of the product of these
+balls and closedness of the inequalities give the required assignment.
+This test uses a single topology throughout, so comparisons between
+different balls are closed.
+
 **Application to powers.** Suppose $A,B$ are finite posets and
 $A^{\mathbb N}$ and $B^{\mathbb N}$ each have FPP. Their product has
 FPP, answering Schröder's question in the negative. Indeed, give $A$
@@ -36,6 +54,16 @@ In fact, the first factor can be *any* product of finite posets that
 itself has FPP, and the second can be an arbitrary FPP poset. This
 does not establish FPP of an infinite product from FPP of its individual
 coordinates.
+
+## Further reductions
+
+* [Chain separators](chain-separators.md) gives a separate proof for
+  products where one factor has finite height on each finite-radius
+  ball and the other has a tree decomposition into individually bounded
+  bags with chain intersections. Both diameters may be unbounded.
+* [A restriction of any counterexample](normal-form.md) shows that the
+  general question reduces to finding one point comparable with its
+  image, by restricting to a suitable invariant product of FPP subposets.
 
 ## 1. Moving a fixed point in one direction
 

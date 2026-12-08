@@ -88,3 +88,5 @@ poset by backtracking and compare their **entire support family** with
 the formula. All 2,648 inflations on 407 skeletons agree. Isomorphic
 repetitions are included. The program checks the support theorem, not
 the optional 2-SAT shortcut.
+
+The [second pass](sections.md) gives a finite-state classification of minimal automorphic sections of width three and horizon two.

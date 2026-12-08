@@ -5,7 +5,9 @@ Research note · 8 December 2026 · Problem 7 · **Partial result**
 For a finite poset $P$ on at least three points, a pair $p,q$ is removable if
 $\dim P\le 1+\dim(P-\{p,q\})$, where dimension is the minimum number of linear extensions whose intersection is the order. The conjecture asks for one such pair.
 
-**Result.** A counterexample of height at most three (height counts points) must have at least six middle points. Each minimal point must be incomparable with at least three middle points, and likewise for each maximal point. More generally, the argument below constrains the maximal points of the subposet incomparable with a minimal point in arbitrary height. I have not established priority for these deductions.
+**Update.** The [second pass](second-pass.md) rules out dimension at most four in arbitrary height and requires at least seven middle points of width at least four in any counterexample, using a [finite verification](boundary.py) at six.
+
+**First result.** A counterexample of height at most three (height counts points) must have at least six middle points. Each minimal point must be incomparable with at least three middle points, and likewise for each maximal point. More generally, the argument below constrains the maximal points of the subposet incomparable with a minimal point in arbitrary height. I have not established priority for these deductions.
 
 ## Splitting an extension
 
@@ -74,7 +76,7 @@ Now $|M|\ge 2+3=5$. At equality every minimal point sees exactly two middle poin
 
 ## What remains
 
-The argument does not exclude larger middle layers. The obstruction is simultaneous ordering. For three or more maximal points of $I$, a realizer can put different points before their respective witnesses in different extensions. The splitting lemma needs one member avoiding every private loss at once. The general conjecture remains unresolved here.
+The first argument leaves six or more middle points. The [second pass](second-pass.md) handles six. The obstruction is simultaneous ordering. For three or more maximal points of $I$, a realizer can put different points before their respective witnesses in different extensions. The splitting lemma needs one member avoiding every private loss at once. The general conjecture remains unresolved here.
 
 ## Reproduction and sources
 

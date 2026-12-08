@@ -25,7 +25,7 @@ Enumerate := function(n,p,k)
     CloseStream(out);
     Print([n,p,k]," subgroup counts by index ",List(levels,Length),"\n");
 end;;
-for params in [[8,2,3],[9,2,3],[9,3,2],[10,2,3],[10,3,2]] do
+for params in [[8,2,3],[9,2,3],[9,3,2],[10,2,3],[10,3,2],[10,3,3],[11,3,2],[12,3,2],[13,3,1],[15,3,1]] do
     CallFuncList(Enumerate,params);
 od;
 QUIT;

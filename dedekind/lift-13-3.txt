@@ -1,0 +1,2 @@
+# orbits duality weight fixed-count
+192 0 1 1054766238025

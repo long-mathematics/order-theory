@@ -2,6 +2,8 @@
 
 **Problem 8 · 8 December 2026 · Computational results proposed for review**
 
+**Update.** The [second pass](lifts.md) strengthens the tenth residue to $10816\bmod 15120$ and gives results for 11, 12, 13 and 15.
+
 Let $D(n)$ count antichains of the Boolean lattice on $n$ coordinates,
 including the empty family. Equivalently it counts upsets, or monotone
 Boolean functions. The full exact value at $n=10$ is still out of reach here.

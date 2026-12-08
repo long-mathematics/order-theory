@@ -119,3 +119,5 @@ which has $d=0$ and contains an odd cycle.
 
 Run `python3 check.py` with NetworkX 3.7. The mixed integer formulation is
 a proof of the dimension bound. It is not used by the reference program.
+
+The [second pass](winding.md) gives a single test at rank one and a sharp family of examples.
