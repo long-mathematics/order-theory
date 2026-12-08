@@ -1,0 +1,5 @@
+# orbits  coefficient  fixed-antichains
+      48           -3              6526
+      56            2             31798
+      64            1            164689
+     128            1        6188212000
